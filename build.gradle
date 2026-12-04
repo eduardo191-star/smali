@@ -114,7 +114,7 @@ subprojects {
 
         mavenPublishing {
             coordinates project.group, artifact, project.version
-            publishToMavenCentral()
+            publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
             signAllPublications()
 
             pom {
