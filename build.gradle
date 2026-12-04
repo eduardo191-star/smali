@@ -28,8 +28,17 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.eclipse.jgit:org.eclipse.jgit:6.10.0.202406032230-r'
+    }
+}
+
 plugins {
-    id 'com.vanniktech.maven.publish' version '0.37.0' apply false
+    id 'com.vanniktech.maven.publish' version '0.28.0' apply false
 }
 
 apply plugin: 'idea'
@@ -139,15 +148,6 @@ subprojects {
         }
 
         tasks.getByPath(':release').dependsOn(publish)
-    }
-}
-
-buildscript {
-    repositories {
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'org.eclipse.jgit:org.eclipse.jgit:6.10.0.202406032230-r'
     }
 }
 
