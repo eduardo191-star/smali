@@ -28,6 +28,10 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+plugins {
+    id 'com.vanniktech.maven.publish' version '0.37.0' apply false
+}
+
 apply plugin: 'idea'
 
 version = '3.0.10'
@@ -91,74 +95,44 @@ subprojects {
     }
 
     if (project.name in maven_release_projects) {
-        apply plugin: 'maven-publish'
-        apply plugin: 'signing'
+        apply plugin: 'com.vanniktech.maven.publish'
 
-        group = 'com.android.tools.smali'
+        group = 'io.github.eduardo191-star'
         def artifact = project.name
         if (artifact != 'smali') {
             artifact = 'smali-' + artifact
         }
 
-        publishing {
-            publications {
-                mavenJava(MavenPublication) {
-                    artifactId = artifact
-                    from components.java
-                    versionMapping {
-                        usage('java-api') {
-                            fromResolutionOf('runtimeClasspath')
-                        }
-                        usage('java-runtime') {
-                            fromResolutionResult()
-                        }
-                    }
+        mavenPublishing {
+            coordinates project.group, artifact, project.version
+            publishToMavenCentral()
+            signAllPublications()
 
-                    pom {
-                        name = project.name
-                        url = 'https://github.com/google/smali'
+            pom {
+                name = project.name
+                url = 'https://github.com/eduardo191-star/smali'
 
-                        licenses {
-                            license {
-                                name = 'The BSD 3-Clause License'
-                                url = 'http://opensource.org/licenses/BSD-3-Clause'
-                                distribution = 'repo'
-                            }
-                        }
-                        scm {
-                            connection = 'scm:git:git://github.com/google/smali.git'
-                            developerConnection = 'scm:git:git@github.com:google/smali.git'
-                        }
-                        developers {
-                            developer {
-                                id = 'jesusfreke'
-                                name = 'Ben Gruver'
-                                email = 'jesusfreke@jesusfreke.com'
-                            }
-                            developer {
-                                name = 'The Android Open Source Project'
-                            }
-                        }
+                licenses {
+                    license {
+                        name = 'The BSD 3-Clause License'
+                        url = 'http://opensource.org/licenses/BSD-3-Clause'
+                        distribution = 'repo'
                     }
                 }
-            }
-            if (rootProject.hasProperty('sonatypeUsername') && rootProject.hasProperty('sonatypePassword')) {
-                repositories {
-                    maven {
-                        url = 'https://oss.sonatype.org/service/local/staging/deploy/maven2/'
-                        credentials {
-                            username sonatypeUsername
-                            password sonatypePassword
-                        }
+                scm {
+                    connection = 'scm:git:git://github.com/eduardo191-star/smali.git'
+                    developerConnection = 'scm:git:git@github.com:eduardo191-star/smali.git'
+                    url = 'https://github.com/eduardo191-star/smali'
+                }
+                developers {
+                    developer {
+                        id = 'eduardo191-star'
+                        name = 'eduardo191-star'
                     }
                 }
             }
         }
-
-        signing {
-            required { gradle.taskGraph.hasTask('publish') }
-            sign(publishing.publications["mavenJava"])
-        }
+    }
 
         java {
             withJavadocJar()
