@@ -116,6 +116,9 @@ subprojects {
             coordinates project.group, artifact, project.version
             publishToMavenCentral(com.vanniktech.maven.publish.SonatypeHost.CENTRAL_PORTAL)
             signAllPublications()
+            // The javadoc/sources jars come from withJavadocJar()/withSourcesJar() below;
+            // tell vanniktech not to create its own to avoid duplicate artifacts.
+            configure(new com.vanniktech.maven.publish.JavadocJar.None(), false)
 
             pom {
                 name = project.name
@@ -142,7 +145,11 @@ subprojects {
             }
         }
 
-        // javadoc and sources jars are created by the vanniktech plugin
+        java {
+            withJavadocJar()
+            withSourcesJar()
+        }
+
         tasks.getByPath(':release').dependsOn(publish)
     }
 }
