@@ -122,6 +122,12 @@ subprojects {
 
             pom {
                 name = project.name
+                description = [
+                    'smali'       : 'smali - An assembler for the Android dex format',
+                    'smali-baksmali': 'baksmali - A disassembler for the Android dex format',
+                    'smali-dexlib2' : 'dexlib2 - A library for reading and writing Android dex format files',
+                    'smali-util'    : 'Utilities shared by smali and baksmali'
+                ][artifact] ?: 'Android dex format tools'
                 url = 'https://github.com/eduardo191-star/smali'
 
                 licenses {
