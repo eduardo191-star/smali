@@ -142,11 +142,7 @@ subprojects {
             }
         }
 
-        java {
-            withJavadocJar()
-            withSourcesJar()
-        }
-
+        // javadoc and sources jars are created by the vanniktech plugin
         tasks.getByPath(':release').dependsOn(publish)
     }
 }
