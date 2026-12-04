@@ -28,8 +28,17 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.eclipse.jgit:org.eclipse.jgit:6.10.0.202406032230-r'
+    }
+}
+
 plugins {
-    id 'com.vanniktech.maven.publish' version '0.37.0' apply false
+    id 'com.vanniktech.maven.publish' version '0.32.0' apply false
 }
 
 apply plugin: 'idea'
@@ -106,7 +115,11 @@ subprojects {
         mavenPublishing {
             coordinates project.group, artifact, project.version
             publishToMavenCentral()
-            signAllPublications()
+            // Only require signing when signing credentials are provided (e.g. the
+            // publish-maven workflow); otherwise publishToMavenLocal (jitpack) fails.
+            if (project.hasProperty('signingInMemoryKey') || project.hasProperty('signing.keyId')) {
+                signAllPublications()
+            }
 
             pom {
                 name = project.name
@@ -133,21 +146,15 @@ subprojects {
             }
         }
 
+        // The vanniktech plugin adds its own javadoc jar to the publication; adding
+        // withJavadocJar() here too causes duplicate javadoc artifacts. withSourcesJar()
+        // is kept because smali/build.gradle configures the sourcesJar task.
+
         java {
-            withJavadocJar()
             withSourcesJar()
         }
 
         tasks.getByPath(':release').dependsOn(publish)
-    }
-}
-
-buildscript {
-    repositories {
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'org.eclipse.jgit:org.eclipse.jgit:6.10.0.202406032230-r'
     }
 }
 
