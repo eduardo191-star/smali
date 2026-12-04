@@ -81,17 +81,11 @@ task fatJar(type: Jar) {
 }
 tasks.getByPath('build').dependsOn(fatJar)
 
-publish {
-    publishing {
-        publications {
-            mavenJava(MavenPublication) {
-                pom {
-                    description = 'baksmali is a disassembler for dalvik bytecode'
-                    scm {
-                        url = 'https://github.com/google/smali/tree/master/baksmali'
-                    }
-                }
-            }
+mavenPublishing {
+    pom {
+        description = 'baksmali is a disassembler for dalvik bytecode'
+        scm {
+            url = 'https://github.com/eduardo191-star/smali/tree/master/baksmali'
         }
     }
 }
