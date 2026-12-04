@@ -44,17 +44,11 @@ dependencies {
     testImplementation depends.junit
 }
 
-publish {
-    publishing {
-        publications {
-            mavenJava(MavenPublication) {
-                pom {
-                    description = 'This library contains random utilities used by smali/baksmali/dexlib2'
-                    scm {
-                        url = 'https://github.com/google/smali/tree/master/util'
-                    }
-                }
-            }
+mavenPublishing {
+    pom {
+        description = 'This library contains random utilities used by smali/baksmali/dexlib2'
+        scm {
+            url = 'https://github.com/eduardo191-star/smali/tree/master/util'
         }
     }
 }

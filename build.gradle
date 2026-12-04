@@ -28,8 +28,17 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.eclipse.jgit:org.eclipse.jgit:6.10.0.202406032230-r'
+    }
+}
+
 plugins {
-    id 'com.vanniktech.maven.publish' version '0.37.0' apply false
+    id 'com.vanniktech.maven.publish' version '0.34.0' apply false
 }
 
 apply plugin: 'idea'
@@ -106,7 +115,8 @@ subprojects {
         mavenPublishing {
             coordinates project.group, artifact, project.version
             publishToMavenCentral()
-            signAllPublications()
+            // Signing is enabled through the `signAllPublications` Gradle property (set in the
+            // publish workflow), so that `publishToMavenLocal` works without a signing key.
 
             pom {
                 name = project.name
@@ -132,23 +142,15 @@ subprojects {
                 }
             }
         }
-    }
 
+        // Do not call withJavadocJar() here: the vanniktech plugin creates the javadoc jar
+        // itself, and declaring it through the java extension as well makes two tasks write
+        // the same file, breaking publish with Gradle's task validation.
         java {
-            withJavadocJar()
             withSourcesJar()
         }
 
         tasks.getByPath(':release').dependsOn(publish)
-    }
-}
-
-buildscript {
-    repositories {
-        mavenCentral()
-    }
-    dependencies {
-        classpath 'org.eclipse.jgit:org.eclipse.jgit:6.10.0.202406032230-r'
     }
 }
 

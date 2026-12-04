@@ -142,17 +142,11 @@ task generateAccessorTestDex(type: JavaExec, dependsOn: compileAccessorTestJava)
     args sourceSets.accessorTest.output.classesDirs
 }
 
-publish {
-    publishing {
-        publications {
-            mavenJava(MavenPublication) {
-                pom {
-                    description = 'dexlib2 is a library for reading/modifying/writing Android dex files'
-                    scm {
-                        url = 'https://github.com/google/smali/tree/master/dexlib2'
-                    }
-                }
-            }
+mavenPublishing {
+    pom {
+        description = 'dexlib2 is a library for reading/modifying/writing Android dex files'
+        scm {
+            url = 'https://github.com/eduardo191-star/smali/tree/master/dexlib2'
         }
     }
 }

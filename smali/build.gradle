@@ -131,17 +131,11 @@ jflex {
     generateDir = new File(generateDir, 'com/android/tools/smali/smali')
 }
 
-publish {
-    publishing {
-        publications {
-            mavenJava(MavenPublication) {
-                pom {
-                    description = 'smali is an assembler for dalvik bytecode'
-                    scm {
-                        url = 'https://github.com/google/smali/tree/master/smali'
-                    }
-                }
-            }
+mavenPublishing {
+    pom {
+        description = 'smali is an assembler for dalvik bytecode'
+        scm {
+            url = 'https://github.com/eduardo191-star/smali/tree/master/smali'
         }
     }
 }
