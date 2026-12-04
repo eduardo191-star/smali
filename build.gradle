@@ -118,7 +118,7 @@ subprojects {
             signAllPublications()
             // The javadoc/sources jars come from withJavadocJar()/withSourcesJar() below;
             // tell vanniktech not to create its own to avoid duplicate artifacts.
-            configure(new com.vanniktech.maven.publish.JavaLibrary(new com.vanniktech.maven.publish.JavadocJar.None(), false))
+            configure(new com.vanniktech.maven.publish.JavaLibrary(new com.vanniktech.maven.publish.JavadocJar.None(), true))
 
             pom {
                 name = project.name
